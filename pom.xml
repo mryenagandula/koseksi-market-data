@@ -72,6 +72,11 @@
   			<artifactId>koseksi-market-data-client-api</artifactId>
   			<version>${project.version}</version>
   		</dependency>
+  		<dependency>
+  			<groupId>com.koseksi</groupId>
+  			<artifactId>koseksi-auth</artifactId>
+  			<version>${project.version}</version>
+  		</dependency>
   	</dependencies>
   </dependencyManagement>
 </project>

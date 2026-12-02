@@ -2,16 +2,21 @@ package com.koseksi.myactivities.marketdata;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-//import org.springframework.boot.autoconfigure.domain.EntityScan;
-//import org.springframework.context.annotation.ComponentScan;
-//import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
+@Import(com.koseksi.commons.auth.config.SecurityConfig.class)
 @SpringBootApplication
-@EnableJpaRepositories
-//@EntityScan(basePackages = "com.koseksi.myactivities.marketdata.domain")
-//@EnableJpaRepositories(basePackages = "com.koseksi.myactivities.marketdata.repository")
-//@ComponentScan(basePackages = {"com.koseksi.myactivities.marketdata.repository.*", "com.koseksi.myactivities.marketdata.service.*"})
+
+@EntityScan(basePackages = {
+    "com.koseksi.myactivities.marketdata.domain",
+    "com.koseksi.commons.auth.domain"
+})
+
+@EnableJpaRepositories(basePackages = {
+    "com.koseksi.myactivities.marketdata.repository"
+})
 public class KoseksiMarketDataApplication{
 	
 	public static void main(String[] args) {
